@@ -1,0 +1,111 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top two-thirds: number display */
+.display {
+  height: 66.66%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Number occupies 80% of the vertical height of the top area;
+   JS scales it down only when it would overflow */
+#number {
+  font-size: 53vh;
+  line-height: 1;
+  font-weight: 700;
+  color: #38bdf8;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Lower third: inputs, toggle and button */
+.controls {
+  height: 33.33%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.range {
+  display: flex;
+  gap: 1rem;
+}
+
+.range label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.range input {
+  width: 5.5rem;
+  padding: 0.4rem;
+  font-size: 1rem;
+  text-align: center;
+  color: #f1f5f9;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 0.5rem;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+#generate {
+  width: 50%;
+  padding: 0.9rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0f172a;
+  background: #38bdf8;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+#generate:hover {
+  background: #7dd3fc;
+}
+
+#generate:active {
+  transform: scale(0.97);
+}

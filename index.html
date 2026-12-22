@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e293b" />
+  <meta name="description" content="Random number generator PWA" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <title>Number Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="display" aria-live="polite">
+      <span id="number">–</span>
+    </section>
+    <section class="controls">
+      <div class="range">
+        <label>
+          Min
+          <input id="min" type="number" value="1" inputmode="numeric" />
+        </label>
+        <label>
+          Max
+          <input id="max" type="number" value="6" inputmode="numeric" />
+        </label>
+      </div>
+      <label class="toggle">
+        <input id="double" type="checkbox" />
+        Double draw
+      </label>
+      <button id="generate">Generate</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
