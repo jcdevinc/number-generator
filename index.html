@@ -14,17 +14,19 @@
 <body>
   <main class="app">
     <section class="display" aria-live="polite">
-      <span id="number">–</span>
+      <div class="pop-wrap">
+        <span id="number">–</span>
+      </div>
     </section>
     <section class="controls">
       <div class="range">
         <label>
           Min
-          <input id="min" type="number" value="1" inputmode="numeric" />
+          <input id="min" type="number" value="1" min="1" max="9999" inputmode="numeric" />
         </label>
         <label>
           Max
-          <input id="max" type="number" value="6" inputmode="numeric" />
+          <input id="max" type="number" value="6" min="1" max="9999" inputmode="numeric" />
         </label>
       </div>
       <label class="toggle">

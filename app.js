@@ -1,5 +1,6 @@
 const numberEl = document.getElementById("number");
 const displayEl = document.querySelector(".display");
+const popWrapEl = document.querySelector(".pop-wrap");
 const generateBtn = document.getElementById("generate");
 const minEl = document.getElementById("min");
 const maxEl = document.getElementById("max");
@@ -19,18 +20,34 @@ function fitNumber() {
   }
 }
 
+function replay(el, cls) {
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
+function buzz() {
+  if ("vibrate" in navigator) navigator.vibrate(30);
+}
+
 function generate() {
-  const min = Math.max(1, parseInt(minEl.value, 10) || 1);
-  const max = Math.min(9999, parseInt(maxEl.value, 10) || 6);
-  if (min > max) {
+  const min = parseInt(minEl.value, 10);
+  const max = parseInt(maxEl.value, 10);
+  if (!Number.isInteger(min) || !Number.isInteger(max)) {
+    numberEl.textContent = "–";
+    return;
+  }
+  if (min < 1 || max < 1 || min > max || max > 9999) {
     numberEl.textContent = "–";
     return;
   }
   const draws = doubleEl.checked ? 2 : 1;
   const results = Array.from({ length: draws }, () => randomBetween(min, max));
   numberEl.textContent = results.join(" ");
-  numberEl.classList.toggle("double", draws === 2);
   fitNumber();
+  replay(popWrapEl, "pop");
+  replay(document.body, "flash");
+  buzz();
 }
 
 window.addEventListener("resize", fitNumber);
